@@ -1,0 +1,171 @@
+body {
+  font-family: "Cairo", sans-serif;
+  background: #f7f9fc;
+  direction: rtl;
+  margin: 0;
+}
+
+.container {
+  max-width: 650px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #2b6cb0;
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+/* شبكة الحقول */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.full {
+  grid-column: span 2;
+}
+
+/* كل مجموعة إدخال */
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #444;
+}
+
+/* الحقول + الأيقونة */
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper .icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #666;
+}
+
+.input-wrapper input,
+.input-wrapper select,
+.input-wrapper textarea {
+  width: 80%;
+  padding: 12px 40px 12px 12px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  font-size: 10px;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.input-wrapper textarea {
+  resize: none;
+}
+
+/* تأثيرات */
+.input-wrapper input:focus,
+.input-wrapper select:focus,
+.input-wrapper textarea:focus {
+  border-color: #2b6cb0;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(43,108,176,0.3);
+  outline: none;
+}
+
+/* زر الإرسال */
+button {
+  grid-column: span 2;
+  padding: 14px;
+  background: #2b6cb0;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #1e4a80;
+  transform: scale(1.02);
+}
+
+/* نافذة منبثقة */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0px 6px 15px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease;
+  position: relative;
+}
+
+.modal-content h3 {
+  margin: 0 0 10px;
+  color: #28a745;
+  font-size: 20px;
+}
+
+.modal-content p {
+  margin: 0;
+  color: #333;
+  font-size: 16px;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #666;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: red;
+}
+
+/* حركة */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* استجابة للجوال */
+@media (max-width: 650px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+  .full {
+    grid-column: span 1;
+  }
+  h2 {
+    font-size: 22px;
+  }
+}

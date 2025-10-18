@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>حجز فندق</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+ <style>
+    body { font-family: "Cairo", sans-serif; background: #f5f6fa; direction: rtl; margin: 0; color: #333; }
+    .container { max-width: 500px; margin: 50px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);}
+    input, select, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; }
+    button { background: #2b6cb0; color: #fff; cursor: pointer; font-weight: bold; border: none; }
+    button:hover { background: #1e4a80; }
+    h2 { text-align: center; color: #2b6cb0; }
+  </style>
+
+
+
+
+</head>
+<body>
+
+  <div class="container">
+    <h2>حجز فندق</h2>
+    
+    <form id="bookingForm">
+
+      <div class="input-group">
+        <label for="name">الاسم الكامل</label>
+        <div class="input-wrapper">
+          <span class="icon">👤</span>
+          <input type="text" id="name" placeholder="أدخل اسمك" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="email">البريد الإلكتروني</label>
+        <div class="input-wrapper">
+          <span class="icon">📧</span>
+          <input type="email" id="email" placeholder="example@email.com" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="phone">رقم الجوال</label>
+        <div class="input-wrapper">
+          <span class="icon">📱</span>
+          <input type="tel" id="phone" placeholder="05xxxxxxxx" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="rooms">عدد الغرف</label>
+        <div class="input-wrapper">
+          <span class="icon">🏨</span>
+          <input type="number" id="rooms" min="1" max="10" value="1">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="checkin">تاريخ الوصول</label>
+        <div class="input-wrapper">
+          <span class="icon">📅</span>
+          <input type="date" id="checkin" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="checkout">تاريخ المغادرة</label>
+        <div class="input-wrapper">
+          <span class="icon">📅</span>
+          <input type="date" id="checkout" required>
+        </div>
+      </div>
+
+      <div class="input-group full">
+        <label for="room-type">نوع الغرفة</label>
+        <div class="input-wrapper">
+          <span class="icon">🛏️</span>
+          <select id="room-type">
+            <option>مفردة</option>
+            <option>مزدوجة</option>
+            <option>جناح</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-group full">
+        <label for="notes">ملاحظات إضافية</label>
+        <div class="input-wrapper textarea-wrapper">
+          <span class="icon">✏️</span>
+          <textarea id="notes" rows="3" placeholder="أي تفاصيل خاصة..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit">إرسال الحجز</button>
+    </form>
+  </div>
+
+  <!-- ✅ نافذة منبثقة -->
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>✅ تم إرسال الحجز بنجاح</h3>
+      <p>شكراً لاستخدامك خدمتنا 💙</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('bookingForm');
+    const modal = document.getElementById('successModal');
+    const closeBtn = document.querySelector('.close');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      modal.style.display = "flex";
+      form.reset();
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = "none";
+    });
+
+    window.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+ <script src="script.js"></script>
+ <script src="admin/manager.js"></script>
+<button id="saveBooking">حفظ الحجز</button>
+
+<script>
+document.getElementById('saveBooking').addEventListener('click', () => {
+  const booking = {
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value
+  };
+  
+  // قراءة الحجوزات السابقة من LocalStorage
+  const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+  bookings.push(booking);
+  localStorage.setItem('bookings', JSON.stringify(bookings));
+
+  alert('✅ تم حفظ الحجز');
+});
+</script>
+<script>
+document.getElementById("saveBooking").addEventListener("click", () => {
+  const booking = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    roomType: document.getElementById("roomType").value,
+    rooms: document.getElementById("rooms").value,
+    checkin: document.getElementById("checkin").value,
+    checkout: document.getElementById("checkout").value
+  };
+
+  if(!booking.name || !booking.email || !booking.phone){
+    alert("يرجى ملء جميع الحقول الأساسية!");
+    return;
+  }
+
+  let bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+  bookings.push(booking);
+  localStorage.setItem("bookings", JSON.stringify(bookings));
+
+  alert("✅ تم حفظ الحجز بنجاح!");
+  // مسح الحقول بعد الحفظ
+  document.querySelectorAll("input").forEach(i => i.value = "");
+});
+</script>
+
+</body>
+</html>
