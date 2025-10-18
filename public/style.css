@@ -1,171 +1,170 @@
+/* ======== عام ======== */
 body {
-  font-family: "Cairo", sans-serif;
-  background: #f7f9fc;
-  direction: rtl;
-  margin: 0;
+    margin: 0;
+    font-family: "Cairo", sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
 }
 
-.container {
-  max-width: 650px;
-  margin: 20px auto;
-  background: #fff;
-  padding: 30px;
-  border-radius: 16px;
-  box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+/* روابط وأزرار */
+a, button {
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-h2 {
-  text-align: center;
-  color: #2b6cb0;
-  margin-bottom: 25px;
-  font-size: 26px;
-  font-weight: bold;
+/* ======== رأس الصفحة ======== */
+header {
+    background: #1b4b72;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+}
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+header p {
+    margin: 10px 0;
+    font-size: 1.2rem;
 }
 
-/* شبكة الحقول */
+/* زر رئيسي */
+.btn {
+    background: #f9f9f9;
+    color: #1b4b72;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 1rem;
+    display: inline-block;
+    margin-top: 15px;
+}
+.btn:hover {
+    background: #e1e5ea;
+}
+
+/* ======== قسم الميزات ======== */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+.feature {
+    background: #fff;
+    border-radius: 10px;
+    padding: 30px;
+    width: 280px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.feature h3 {
+    color: #1b4b72;
+}
+
+/* ======== نموذج الحجز ======== */
 form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+    background: #fff;
+    max-width: 400px;
+    margin: 0 auto 40px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
-
-.full {
-  grid-column: span 2;
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
 }
-
-/* كل مجموعة إدخال */
-.input-group label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #444;
-}
-
-/* الحقول + الأيقونة */
-.input-wrapper {
-  position: relative;
-}
-
-.input-wrapper .icon {
-  position: absolute;
-  top: 50%;
-  right: 12px;
-  transform: translateY(-50%);
-  font-size: 18px;
-  color: #666;
-}
-
-.input-wrapper input,
-.input-wrapper select,
-.input-wrapper textarea {
-  width: 80%;
-  padding: 12px 40px 12px 12px;
-  border: 1px solid #ddd;
-  border-radius: 3px;
-  font-size: 10px;
-  transition: all 0.3s ease;
-  background: #fafafa;
-}
-
-.input-wrapper textarea {
-  resize: none;
-}
-
-/* تأثيرات */
-.input-wrapper input:focus,
-.input-wrapper select:focus,
-.input-wrapper textarea:focus {
-  border-color: #2b6cb0;
-  background: #fff;
-  box-shadow: 0 0 6px rgba(43,108,176,0.3);
-  outline: none;
-}
-
-/* زر الإرسال */
+  
 button {
-  grid-column: span 2;
-  padding: 14px;
-  background: #2b6cb0;
-  color: #fff;
-  border: none;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s ease, transform 0.2s ease;
+    background: #1b4b72;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-size: 1rem;
 }
 
 button:hover {
-  background: #1e4a80;
-  transform: scale(1.02);
+    background: #163a59;
+}
+.success {
+    color: green;
+    margin-top: 15px;
+}
+.error {
+    color: red;
+    margin-top: 15px;
 }
 
-/* نافذة منبثقة */
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.5);
-  justify-content: center;
-  align-items: center;
+/* ======== جدول الإدارة ======== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background: #1b4b72;
+    color: white;
+}
+#searchInput {
+    width: 300px;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+.btn-edit {
+    background: #f1c40f;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+.btn-update {
+    background: #2ecc71;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+.btn-cancel {
+    background: #95a5a6;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+input.edit-field {
+    width: 90%;
+    padding: 5px;
 }
 
-.modal-content {
-  background: #fff;
-  padding: 30px;
-  border-radius: 16px;
-  text-align: center;
-  max-width: 400px;
-  width: 90%;
-  box-shadow: 0px 6px 15px rgba(0,0,0,0.3);
-  animation: fadeIn 0.3s ease;
-  position: relative;
-}
-
-.modal-content h3 {
-  margin: 0 0 10px;
-  color: #28a745;
-  font-size: 20px;
-}
-
-.modal-content p {
-  margin: 0;
-  color: #333;
-  font-size: 16px;
-}
-
-.close {
-  position: absolute;
-  top: 15px;
-  left: 20px;
-  font-size: 24px;
-  font-weight: bold;
-  color: #666;
-  cursor: pointer;
-}
-
-.close:hover {
-  color: red;
-}
-
-/* حركة */
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-/* استجابة للجوال */
-@media (max-width: 650px) {
-  form {
-    grid-template-columns: 1fr;
-  }
-  .full {
-    grid-column: span 1;
-  }
-  h2 {
-    font-size: 22px;
-  }
+/* ======== استجابة للموبايل ======== */
+@media (max-width: 768px) {
+    .features {
+        flex-direction: column;
+        align-items: center;
+    }
+    table, input#searchInput {
+        width: 100%;
+    }
 }
